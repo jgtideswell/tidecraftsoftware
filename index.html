@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tidecraft Software | Independent Software Studio</title>
-  <meta name="description" content="Tidecraft Software is an independent UK software studio designing and building focused, lightweight web applications and digital tools." />
+  <meta name="description" content="Tidecraft Software is an independent UK software studio designing and building focused web applications and Chrome extensions, including Trivmint, StuntData, and LedgerPing." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,12 @@
       --primary-glow: rgba(6, 182, 212, 0.3);
       --secondary: #6366f1;
       --accent: #38bdf8;
+      --mint-accent: #10b981;
+      --mint-glow: rgba(16, 185, 129, 0.22);
+      --stunt-accent: #818cf8;
+      --stunt-glow: rgba(99, 102, 241, 0.24);
+      --ledger-accent: #38bdf8;
+      --ledger-glow: rgba(6, 182, 212, 0.24);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --radius: 20px;
@@ -52,7 +59,7 @@
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -117,24 +124,8 @@
 
     /* Hero */
     .hero {
-      padding: 168px 0 84px;
+      padding: 164px 0 80px;
       text-align: center;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 7px 14px;
-      border-radius: 9999px;
-      margin-bottom: 26px;
     }
 
     .hero h1 {
@@ -261,35 +252,66 @@
       font-size: 0.98rem;
     }
 
-    /* Projects / Upcoming Releases */
-    .upcoming-card {
-      background: linear-gradient(135deg, rgba(18, 27, 47, 0.78), rgba(10, 15, 28, 0.88));
+    /* Products Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .product-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 48px 40px;
+      padding: 32px 28px;
       backdrop-filter: blur(14px);
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .product-card.trivmint-card:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 24px 50px -15px var(--mint-glow);
+    }
+
+    .product-card.stuntdata-card:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow: 0 24px 50px -15px var(--stunt-glow);
+    }
+
+    .product-card.ledgerping-card:hover {
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 24px 50px -15px var(--ledger-glow);
+    }
+
+    .card-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .status-badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 6px 13px;
+      padding: 5px 11px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 20px;
-    }
-
-    .status-badge.in-dev {
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .status-badge.live {
@@ -306,94 +328,114 @@
       box-shadow: 0 0 8px currentColor;
     }
 
-    .upcoming-card h3 {
+    .product-card h3 {
       font-size: 1.65rem;
       font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
-    }
-
-    .upcoming-card p {
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto;
-      font-size: 0.97rem;
-    }
-
-    /* Ready-to-use Product Grid & Card Styles (for when apps are live) */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 32px;
-    }
-
-    .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      backdrop-filter: blur(14px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: var(--transition);
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-hover);
-      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75);
-    }
-
-    .card-header-flex {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .product-card h3 {
-      font-size: 1.7rem;
-      font-weight: 700;
+      letter-spacing: -0.4px;
     }
 
     .product-card .sub-pitch {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 14px;
       display: block;
     }
 
+    .trivmint-card .sub-pitch {
+      color: #34d399;
+    }
+
+    .stuntdata-card .sub-pitch {
+      color: #a5b4fc;
+    }
+
+    .ledgerping-card .sub-pitch {
+      color: #38bdf8;
+    }
+
     .product-card p.description {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 24px;
+      font-size: 0.93rem;
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .feature-list li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .trivmint-card .feature-list li svg {
+      color: #34d399;
+    }
+
+    .stuntdata-card .feature-list li svg {
+      color: #a5b4fc;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 20px;
+      padding-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .platform-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .platform-label svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     .launch-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: rgba(255, 255, 255, 0.07);
       color: #fff;
-      padding: 10px 18px;
+      padding: 9px 15px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.12);
       transition: var(--transition);
+    }
+
+    .launch-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     .launch-btn:hover {
@@ -401,6 +443,16 @@
       color: #070a13;
       border-color: var(--primary);
       transform: translateY(-2px);
+    }
+
+    .trivmint-card .launch-btn:hover {
+      background: #34d399;
+      border-color: #34d399;
+    }
+
+    .stuntdata-card .launch-btn:hover {
+      background: #818cf8;
+      border-color: #818cf8;
     }
 
     /* Approach Grid */
@@ -521,8 +573,8 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+      gap: 36px;
       margin-bottom: 38px;
     }
 
@@ -530,7 +582,7 @@
       color: var(--text-muted);
       font-size: 0.91rem;
       margin-top: 14px;
-      max-width: 380px;
+      max-width: 340px;
     }
 
     .footer-col h4 {
@@ -568,6 +620,18 @@
       font-size: 0.84rem;
     }
 
+    @media (max-width: 1020px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 780px) {
       .nav-container {
         height: 68px;
@@ -585,7 +649,6 @@
         padding: 132px 0 60px;
       }
 
-      .upcoming-card,
       .craft-box {
         padding: 32px 24px;
       }
@@ -643,10 +706,9 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">Independent Software Studio</div>
         <h1>Thoughtful Software.<br><span class="gradient-text">Built Simply &amp; With Care.</span></h1>
         <p>
-          Tidecraft Software is an independent studio designing and building focused, lightweight web applications and digital tools. Clean interfaces, dependable engineering, and no unnecessary clutter.
+          Tidecraft Software is an independent studio designing and building focused, lightweight web applications and browser extensions. Clean interfaces, dependable engineering, and no unnecessary clutter.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">
@@ -656,7 +718,7 @@
               <rect x="3" y="14" width="7" height="7" rx="1"></rect>
               <rect x="14" y="14" width="7" height="7" rx="1"></rect>
             </svg>
-            View Projects
+            Explore Projects
           </a>
           <a href="#about" class="btn btn-secondary">
             About the Studio
@@ -678,7 +740,7 @@
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            Modern Web Applications
+            Web Apps &amp; Chrome Extensions
           </span>
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -695,45 +757,143 @@
       <div class="container">
         <div class="section-header">
           <h2>Software &amp; Releases</h2>
-          <p>A home for our independent web applications and software releases.</p>
+          <p>Independent web applications and browser extensions designed, built, and maintained in-house.</p>
         </div>
-
-        <div class="upcoming-card">
-          <span class="status-badge in-dev">
-            <span class="status-dot"></span> In Development
-          </span>
-          <h3>New Releases Coming Soon</h3>
-          <p>
-            We are currently working on our next set of web applications. Once they are ready and live, links and details will be published right here.
-          </p>
-        </div>
-
-        <!--
-        LIVE PRODUCT TEMPLATE — Replace the .upcoming-card block above with this .product-grid when apps launch:
 
         <div class="product-grid">
-          <article class="product-card">
+
+          <!-- Trivmint -->
+          <article class="product-card trivmint-card">
             <div>
               <div class="card-header-flex">
-                <h3>App Name</h3>
+                <h3>Trivmint</h3>
                 <span class="status-badge live">
                   <span class="status-dot"></span> Live
                 </span>
               </div>
-              <span class="sub-pitch">Short tagline</span>
+              <span class="sub-pitch">60-Second Trivia &amp; Word-Listing Game</span>
               <p class="description">
-                Brief description of what the application does.
+                A fast-paced online trivia and listing game where players race against the clock to name as many correct answers as possible in 60 seconds&mdash;no sign-up required.
               </p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>The Daily Mint:</strong> A fresh daily 60-second general knowledge challenge.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>200+ Quick Quizzes:</strong> Geography, science, sport, history, pop culture, music, and more.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Instant Browser Play:</strong> Track personal bests and daily streaks right in the browser.</span>
+                </li>
+              </ul>
             </div>
+
             <div class="card-footer">
-              <span style="font-size: 0.85rem; color: var(--text-muted);">Web Application</span>
-              <a href="https://example.com" target="_blank" rel="noopener noreferrer" class="launch-btn">
-                Open App &rarr;
+              <span class="platform-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                Web App
+              </span>
+              <a href="https://trivmint.com" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                Visit trivmint.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             </div>
           </article>
+
+          <!-- StuntData -->
+          <article class="product-card stuntdata-card">
+            <div>
+              <div class="card-header-flex">
+                <h3>StuntData</h3>
+                <span class="status-badge live">
+                  <span class="status-dot"></span> Live
+                </span>
+              </div>
+              <span class="sub-pitch">Fake Data &amp; Privacy Mask for Live Demos</span>
+              <p class="description">
+                A browser-local &ldquo;stunt double&rdquo; for live customer data that replaces sensitive names, emails, and figures with realistic placeholders during screen shares, calls, and recordings.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Coherent Data Swapping:</strong> Consistently maps real names to matching realistic aliases and email domains.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Tab Title Cloaking:</strong> Masks sensitive text in your Chrome tab bar during demos and tutorials.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>100% Browser-Local:</strong> Non-destructive one-click toggle with zero backend tracking or database changes.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <span class="platform-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+                Chrome Extension
+              </span>
+              <a href="https://chromewebstore.google.com/detail/stuntdata-%E2%80%94-fake-data-pri/lcbknokmdnpbdaeafjopelakcajlafpn" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                Chrome Web Store
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- LedgerPing -->
+          <article class="product-card ledgerping-card">
+            <div>
+              <div class="card-header-flex">
+                <h3>LedgerPing</h3>
+                <span class="status-badge live">
+                  <span class="status-dot"></span> Live
+                </span>
+              </div>
+              <span class="sub-pitch">Client Questions &amp; Receipts for QBO &amp; Xero</span>
+              <p class="description">
+                A productivity extension for bookkeepers and accountants to flag unclear bank-feed transactions directly inside QuickBooks Online and Xero and collect client notes and receipts.
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>1-Click In-Feed Flagging:</strong> Ask clients about mystery rows right inside QBO and Xero, plus CSV paste support.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Zero-Login Magic Links:</strong> Clients reply and snap receipt photos from their phone without creating an account.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span><strong>Inline Tracking &amp; Privacy:</strong> Live reply badges and auto-renamed receipt PDFs with no bank logins stored.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-footer">
+              <span class="platform-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+                Chrome Extension
+              </span>
+              <a href="https://chromewebstore.google.com/detail/ledgerping-%E2%80%94-client-quest/bhcplgnjjibnippgmbkbaahelhmcdplj" target="_blank" rel="noopener noreferrer" class="launch-btn">
+                Chrome Web Store
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </article>
+
         </div>
-        -->
       </div>
     </section>
 
@@ -788,7 +948,7 @@
           <div class="craft-content">
             <h2>About Tidecraft Software</h2>
             <p>
-              Tidecraft Software is an independent, UK-based software studio dedicated to creating and maintaining our own digital tools and web applications.
+              Tidecraft Software is an independent, UK-based software studio dedicated to creating and maintaining our own digital tools, web applications, and browser extensions.
             </p>
             <div class="studio-note">
               Please note: Tidecraft Software develops and publishes its own in-house projects only and does not offer client development, consulting, or public services.
@@ -824,7 +984,16 @@
             </svg>
             Tidecraft<span>Software</span>
           </a>
-          <p>Independent UK-based software studio designing and publishing focused web applications.</p>
+          <p>Independent UK-based software studio designing and publishing focused web applications and browser extensions.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Projects</h4>
+          <ul>
+            <li><a href="https://trivmint.com" target="_blank" rel="noopener noreferrer">Trivmint</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/stuntdata-%E2%80%94-fake-data-pri/lcbknokmdnpbdaeafjopelakcajlafpn" target="_blank" rel="noopener noreferrer">StuntData</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/ledgerping-%E2%80%94-client-quest/bhcplgnjjibnippgmbkbaahelhmcdplj" target="_blank" rel="noopener noreferrer">LedgerPing</a></li>
+          </ul>
         </div>
 
         <div class="footer-col">
